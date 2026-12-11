@@ -1,0 +1,49 @@
+/* Desktop Calendar & Weather Widgets */
+
+.dcw-container {
+    spacing: 14px;
+}
+
+.dcw-card {
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.dcw-card StLabel {
+    text-shadow: none;
+}
+
+.dcw-cal-header {
+    margin-bottom: 4px;
+}
+
+.dcw-cal-month-btn {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+.dcw-cal-nav-btn {
+    background: transparent;
+    border-radius: 6px;
+}
+
+.dcw-cal-nav-btn:hover {
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.dcw-weather-refresh-btn {
+    padding: 3px;
+    border-radius: 999px;
+    opacity: 0.65;
+    background: transparent;
+}
+
+.dcw-weather-refresh-btn:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.dcw-weather-refresh-icon {
+    color: #ffffff;
+}

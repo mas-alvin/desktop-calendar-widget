@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="desktop-calendar-widget@mas-alvin.github.io">
+  <enum id="org.gnome.shell.extensions.desktop-calendar-widget.CalendarTheme">
+    <value value="0" nick="light"/>
+    <value value="1" nick="dark"/>
+    <value value="2" nick="glass"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-calendar-widget.WeekStart">
+    <value value="0" nick="monday"/>
+    <value value="1" nick="sunday"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-calendar-widget.TempUnit">
+    <value value="0" nick="celsius"/>
+    <value value="1" nick="fahrenheit"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-calendar-widget.ShadowMode">
+    <value value="0" nick="none"/>
+    <value value="1" nick="outside"/>
+    <value value="2" nick="inside"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.desktop-calendar-widget" path="/org/gnome/shell/extensions/desktop-calendar-widget/">
+    <key name="show-calendar" type="b">
+      <default>true</default>
+      <summary>Show monthly calendar widget</summary>
+    </key>
+
+    <key name="show-weather" type="b">
+      <default>true</default>
+      <summary>Show live weather widget</summary>
+    </key>
+
+    <key name="widget-x" type="i">
+      <default>24</default>
+      <summary>Widget horizontal position on desktop</summary>
+    </key>
+
+    <key name="widget-y" type="i">
+      <default>52</default>
+      <summary>Widget vertical position on desktop</summary>
+    </key>
+
+    <key name="lock-position" type="b">
+      <default>false</default>
+      <summary>Lock widget position against dragging</summary>
+    </key>
+
+    <key name="card-size" type="i">
+      <range min="136" max="240"/>
+      <default>170</default>
+      <summary>Square card size in pixels</summary>
+    </key>
+
+    <key name="card-radius" type="i">
+      <range min="8" max="36"/>
+      <default>22</default>
+      <summary>Card corner radius in pixels</summary>
+    </key>
+
+    <key name="widget-gap" type="i">
+      <range min="4" max="36"/>
+      <default>14</default>
+      <summary>Gap between calendar and weather cards</summary>
+    </key>
+
+    <key name="calendar-theme" enum="org.gnome.shell.extensions.desktop-calendar-widget.CalendarTheme">
+      <default>'light'</default>
+      <summary>Calendar card theme</summary>
+    </key>
+
+    <key name="glass-blur-radius" type="i">
+      <range min="0" max="64"/>
+      <default>28</default>
+      <summary>Calendar glass blur intensity</summary>
+    </key>
+
+    <key name="glass-blur-brightness" type="i">
+      <range min="40" max="100"/>
+      <default>92</default>
+      <summary>Calendar glass blur brightness percentage</summary>
+    </key>
+
+    <key name="glass-opacity" type="i">
+      <range min="5" max="85"/>
+      <default>24</default>
+      <summary>Calendar glass tint opacity percentage</summary>
+    </key>
+
+    <key name="week-start" enum="org.gnome.shell.extensions.desktop-calendar-widget.WeekStart">
+      <default>'monday'</default>
+      <summary>First day of the week</summary>
+    </key>
+
+    <key name="accent-color" type="s">
+      <default>'#ff3b30'</default>
+      <summary>Calendar accent color</summary>
+    </key>
+
+    <key name="weather-auto-location" type="b">
+      <default>true</default>
+      <summary>Auto-detect weather location via IP geolocation</summary>
+    </key>
+
+    <key name="weather-city" type="s">
+      <default>'Jakarta'</default>
+      <summary>City name displayed on the weather widget</summary>
+    </key>
+
+    <key name="weather-lat" type="d">
+      <default>-6.2088</default>
+      <summary>Latitude for weather forecast</summary>
+    </key>
+
+    <key name="weather-lon" type="d">
+      <default>106.8456</default>
+      <summary>Longitude for weather forecast</summary>
+    </key>
+
+    <key name="temperature-unit" enum="org.gnome.shell.extensions.desktop-calendar-widget.TempUnit">
+      <default>'celsius'</default>
+      <summary>Temperature unit</summary>
+    </key>
+
+    <key name="refresh-interval-minutes" type="i">
+      <range min="5" max="120"/>
+      <default>30</default>
+      <summary>Weather refresh interval in minutes</summary>
+    </key>
+
+    <key name="weather-dynamic-background" type="b">
+      <default>true</default>
+      <summary>Adjust weather card gradient by condition and time of day</summary>
+    </key>
+
+    <key name="border-enabled" type="b">
+      <default>true</default>
+      <summary>Enable card border</summary>
+    </key>
+
+    <key name="border-width" type="i">
+      <range min="0" max="6"/>
+      <default>1</default>
+      <summary>Card border thickness in pixels</summary>
+    </key>
+
+    <key name="border-color" type="s">
+      <default>'#ffffff'</default>
+      <summary>Card border color</summary>
+    </key>
+
+    <key name="border-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>30</default>
+      <summary>Card border opacity percentage</summary>
+    </key>
+
+    <key name="shadow-mode" enum="org.gnome.shell.extensions.desktop-calendar-widget.ShadowMode">
+      <default>'none'</default>
+      <summary>Card shadow mode</summary>
+    </key>
+
+    <key name="shadow-intensity" type="i">
+      <range min="0" max="100"/>
+      <default>35</default>
+      <summary>Card shadow intensity percentage</summary>
+    </key>
+
+    <key name="shadow-blur" type="i">
+      <range min="0" max="48"/>
+      <default>18</default>
+      <summary>Card shadow blur radius in pixels</summary>
+    </key>
+
+    <key name="shadow-color" type="s">
+      <default>'#000000'</default>
+      <summary>Card shadow color</summary>
+    </key>
+  </schema>
+</schemalist>

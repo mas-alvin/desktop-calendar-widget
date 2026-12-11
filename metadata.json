@@ -1,0 +1,14 @@
+{
+  "name": "Desktop Calendar & Weather",
+  "description": "Displays macOS-style interactive monthly Calendar and live Weather widgets on the GNOME desktop.",
+  "uuid": "desktop-calendar-widget@mas-alvin.github.io",
+  "gettext-domain": "desktop-calendar-widget@mas-alvin.github.io",
+  "settings-schema": "org.gnome.shell.extensions.desktop-calendar-widget",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ]
+}
