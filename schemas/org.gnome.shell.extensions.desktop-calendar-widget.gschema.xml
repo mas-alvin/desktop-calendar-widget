@@ -22,6 +22,15 @@
     <value value="2" nick="inside"/>
   </enum>
 
+  <enum id="org.gnome.shell.extensions.desktop-calendar-widget.BlurStyle">
+    <value value="0" nick="gaussian"/>
+    <value value="1" nick="frosted"/>
+    <value value="2" nick="liquid"/>
+    <value value="3" nick="motion"/>
+    <value value="4" nick="radial"/>
+    <value value="5" nick="box"/>
+  </enum>
+
   <schema id="org.gnome.shell.extensions.desktop-calendar-widget" path="/org/gnome/shell/extensions/desktop-calendar-widget/">
     <key name="show-calendar" type="b">
       <default>true</default>
@@ -69,6 +78,11 @@
     <key name="calendar-theme" enum="org.gnome.shell.extensions.desktop-calendar-widget.CalendarTheme">
       <default>'light'</default>
       <summary>Calendar card theme</summary>
+    </key>
+
+    <key name="blur-style" enum="org.gnome.shell.extensions.desktop-calendar-widget.BlurStyle">
+      <default>'gaussian'</default>
+      <summary>Calendar glass blur style</summary>
     </key>
 
     <key name="glass-blur-radius" type="i">

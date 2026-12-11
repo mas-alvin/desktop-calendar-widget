@@ -34,8 +34,9 @@ export class DesktopWidgetContainer {
         });
         this._calBlur = createRoundedBlurLayer(
             this._settings.get_int('card-radius'),
-            28,
-            0.90
+            this._settings.get_int('glass-blur-radius'),
+            this._settings.get_int('glass-blur-brightness') / 100,
+            this._settings.get_string('blur-style')
         );
         this._calendar = new CalendarCard(this._settings);
         this._calendarSlot.add_child(this._calBlur.actor);
@@ -72,6 +73,7 @@ export class DesktopWidgetContainer {
                 this._syncPosition();
             } else if (
                 key === 'calendar-theme' ||
+                key === 'blur-style' ||
                 key === 'week-start' ||
                 key === 'accent-color' ||
                 key === 'glass-opacity' ||
@@ -196,9 +198,11 @@ export class DesktopWidgetContainer {
         const isGlass = this._settings.get_string('calendar-theme') === 'glass';
         const blurRadius = this._settings.get_int('glass-blur-radius');
         const brightness = this._settings.get_int('glass-blur-brightness') / 100;
+        const blurStyle = this._settings.get_string('blur-style') || 'gaussian';
 
         this._calBlur.actor.visible = isGlass && blurRadius > 0;
         this._calBlur.setCornerRadius(this._settings.get_int('card-radius'));
+        this._calBlur.setBlurStyle(blurStyle);
         this._calBlur.setBlurRadius(blurRadius);
         this._calBlur.setBrightness(brightness);
     }

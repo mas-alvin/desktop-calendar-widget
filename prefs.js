@@ -13,6 +13,15 @@ const SHADOW_MODES = [
     {nick: 'inside', label: 'Inside Inner Shadow'},
 ];
 
+const BLUR_STYLES = [
+    {nick: 'gaussian', label: 'Gaussian Blur (Smooth Standard)'},
+    {nick: 'frosted', label: 'Frosted Crystal (Fine Grain)'},
+    {nick: 'liquid', label: 'Liquid Glass (Edge Refraction)'},
+    {nick: 'motion', label: 'Motion Blur (Directional Streak)'},
+    {nick: 'radial', label: 'Radial Zoom Blur'},
+    {nick: 'box', label: 'Soft Mist (Box / Bokeh Blur)'},
+];
+
 const CALENDAR_THEMES = [
     {nick: 'light', label: 'Light (macOS Classic)'},
     {nick: 'dark', label: 'Dark'},
@@ -144,6 +153,11 @@ export default class DesktopCalendarWeatherPreferences extends ExtensionPreferen
             CALENDAR_THEMES
         ));
 
+        const blurStyleRow = this._comboRow(
+            settings, 'blur-style', 'Blur Style',
+            'Choose blur effect type when Card Theme is Translucent Glass.',
+            BLUR_STYLES
+        );
         const blurRow = this._scaleRow(
             settings, 'glass-blur-radius', 'Glass Blur Intensity (px)',
             'Adjust background blur strength when Card Theme is Translucent Glass.',
@@ -159,12 +173,14 @@ export default class DesktopCalendarWeatherPreferences extends ExtensionPreferen
         );
         const syncGlassControls = () => {
             const isGlass = settings.get_string('calendar-theme') === 'glass';
+            blurStyleRow.set_sensitive(isGlass);
             blurRow.set_sensitive(isGlass);
             glassOpacityRow.set_sensitive(isGlass);
             glassBrightRow.set_sensitive(isGlass);
         };
         syncGlassControls();
         settings.connect('changed::calendar-theme', syncGlassControls);
+        calGroup.add(blurStyleRow);
         calGroup.add(blurRow);
         calGroup.add(glassOpacityRow);
         calGroup.add(glassBrightRow);
